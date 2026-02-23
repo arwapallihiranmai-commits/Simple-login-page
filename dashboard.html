@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:40px;color:#222}
+    header{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0}
+    button{padding:8px 12px}
+    nav{margin-bottom:18px}
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">Home</a> | <a href="login.html">Login</a> | <a href="register.html">Register</a></nav>
+  <header>
+    <h1>Welcome to My Dashboard</h1>
+    <div>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <script>
+    // Protect the dashboard (demo)
+    if (localStorage.getItem('isLoggedIn') !== '1') {
+      // not logged in -> send to login
+      location.href = 'login.html';
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      localStorage.removeItem('isLoggedIn');
+      location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

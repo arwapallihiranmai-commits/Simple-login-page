@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:40px;color:#222}
+    main{max-width:380px;margin:auto}
+    label{display:block;margin-top:12px}
+    input{width:100%;padding:8px;margin-top:6px;box-sizing:border-box}
+    .actions{margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .link{font-size:0.9rem}
+    button{padding:10px 14px}
+    nav{margin-bottom:18px}
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">Home</a> | <a href="register.html">Register</a> | <a href="forgot-password.html">Forgot Password</a></nav>
+  <main>
+    <h1>Login</h1>
+
+    <form id="loginForm">
+      <label>
+        Username
+        <input type="text" id="username" name="username" required />
+      </label>
+
+      <label>
+        Password
+        <input type="password" id="password" name="password" required />
+      </label>
+
+      <div class="actions">
+        <button type="submit">Login</button>
+        <div style="text-align:right">
+          <div class="link"><a href="forgot-password.html">Forgot Password?</a></div>
+          <div class="link"><a href="register.html">Create a New Account</a></div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Demo: set a flag so dashboard checks it
+      localStorage.setItem('isLoggedIn', '1');
+      location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
